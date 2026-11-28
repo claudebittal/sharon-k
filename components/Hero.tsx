@@ -1,15 +1,16 @@
 import Image from "next/image";
-import { Grand_Hotel } from "next/font/google";
+import { Sacramento } from "next/font/google";
 import type { Locale } from "@/lib/content";
 import { content } from "@/lib/content";
 import { serviceIcons } from "./ServiceIcons";
 
 // Temporary signature typeface, pending Sharon's original signature file.
 // Other alternatives to compare against: Alex_Brush, Mrs_Saint_Delafield,
-// Give_You_Glory, Allura, Pinyon_Script, Yellowtail, Bonheur_Royale,
-// WindSong, Mea_Culpa (same next/font/google import pattern — swap the
-// name below and in the className/style references).
-const signature = Grand_Hotel({ weight: "400", subsets: ["latin"] });
+// Give_You_Glory, Allura, Pinyon_Script, Yellowtail, Grand_Hotel,
+// Bonheur_Royale, WindSong, Mea_Culpa, Lavishly_Yours, Herr_Von_Muellerhoff
+// (same next/font/google import pattern — swap the name below and in the
+// className/style references).
+const signature = Sacramento({ weight: "400", subsets: ["latin"] });
 
 export default function Hero({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -21,26 +22,43 @@ export default function Hero({ locale }: { locale: Locale }) {
       <div className="glow-blob bg-[color:var(--color-violet)] opacity-35 w-[360px] h-[360px] -bottom-40 start-1/4" />
       <div className="glow-blob bg-[color:var(--color-cyan)] opacity-35 w-[420px] h-[420px] -top-24 -end-24" />
 
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1000 600"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 w-full h-full opacity-[0.35] mix-blend-screen pointer-events-none"
+        fill="none"
+      >
+        <g strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M540 30 L720 90 L600 220 L540 30" stroke="#ff2d8a" />
+          <path d="M680 60 L860 10 L820 180 L680 60" stroke="#3fd8e0" />
+          <path d="M600 220 L780 260 L700 400" stroke="#8b2fd1" />
+          <path d="M760 120 L940 170 L860 320 L760 120" stroke="#3fd8e0" />
+          <path d="M520 260 L640 340 L520 430 L460 340 L520 260" stroke="#ff2d8a" />
+          <path d="M820 320 L960 380 L880 480" stroke="#8b2fd1" />
+        </g>
+      </svg>
+
       <div className="relative z-10 mx-auto max-w-6xl w-full px-5 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
         <div className="max-w-[560px]">
           <h1
             aria-label={c.hero.name}
-            className={`${signature.className} text-[color:var(--color-gold)] leading-none text-[clamp(64px,10vw,116px)] mb-1`}
-            style={{ textShadow: "0 2px 24px rgba(240,192,90,.25)" }}
+            className={`${signature.className} text-[color:var(--color-gold)] leading-none text-[clamp(72px,11vw,132px)] mb-1`}
+            style={{ textShadow: "0 2px 28px rgba(240,192,90,.35)" }}
           >
             <span aria-hidden="true">Sharon K</span>
           </h1>
 
           <svg
             aria-hidden="true"
-            viewBox="0 0 320 24"
-            className="w-[220px] sm:w-[280px] h-auto mb-8 text-[color:var(--color-gold)]"
+            viewBox="0 0 420 16"
+            className="w-[260px] sm:w-[360px] h-auto mb-8 text-[color:var(--color-gold)]"
             fill="none"
           >
             <path
-              d="M4 14c48-14 96-14 140-4s128 10 172-8"
+              d="M2 13c90-11 230-11 416-5"
               stroke="currentColor"
-              strokeWidth="3"
+              strokeWidth="2.5"
               strokeLinecap="round"
             />
           </svg>
