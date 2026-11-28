@@ -97,7 +97,7 @@ export default function Hero({ locale }: { locale: Locale }) {
               priority
               sizes="(min-width: 1024px) 38vw, 90vw"
               className="object-cover contrast-[1.05] saturate-[1.08]"
-              style={{ objectPosition: "42% 18%", transform: "scale(2.05)", transformOrigin: "42% 18%" }}
+              style={{ objectPosition: "40% 19%", transform: "scale(2.7)", transformOrigin: "40% 19%" }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
           </div>
