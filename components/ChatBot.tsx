@@ -40,11 +40,27 @@ export default function ChatBot({ locale }: { locale: Locale }) {
   const [started, setStarted] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
+  const [pastHero, setPastHero] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
+
+  // Keep the floating launcher off Sharon's portrait and the service
+  // buttons — only show it once the hero has scrolled out of view.
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    if (!hero) {
+      setPastHero(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting), {
+      rootMargin: "-72px 0px 0px 0px",
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   function openBot() {
     setOpen(true);
@@ -90,7 +106,11 @@ export default function ChatBot({ locale }: { locale: Locale }) {
         <button
           type="button"
           onClick={openBot}
-          className="fixed bottom-5 start-5 z-40 inline-flex items-center gap-3 h-16 rounded-full ps-2.5 pe-5 font-bold text-white shadow-2xl animate-pulse-glow"
+          aria-hidden={!pastHero}
+          tabIndex={pastHero ? 0 : -1}
+          className={`fixed bottom-5 start-5 z-40 inline-flex items-center gap-3 h-16 rounded-full ps-2.5 pe-5 font-bold text-white shadow-2xl transition-all duration-300 ${
+            pastHero ? "opacity-100 translate-y-0 animate-pulse-glow" : "opacity-0 translate-y-4 pointer-events-none"
+          }`}
           style={{ background: "linear-gradient(120deg,#8B2FD1,#FF2D8A)" }}
           aria-haspopup="dialog"
         >

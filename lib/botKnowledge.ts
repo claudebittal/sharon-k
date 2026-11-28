@@ -9,35 +9,48 @@ export interface BotTopic {
   chips?: string[];
 }
 
+function serviceReply(locale: Locale, id: string): string {
+  const item = content[locale].services.items.find((i) => i.id === id)!;
+  return `${item.title}\n${item.body}`;
+}
+
 const topics: Record<Locale, BotTopic[]> = {
   he: [
+    {
+      id: "my-music",
+      label: "המוזיקה שלי",
+      keywords: /שיר|מוזיק|קליפ|הפק(ה|ת)|סינגל/,
+      respond: (locale) => serviceReply(locale, "my-music"),
+    },
+    {
+      id: "band-leader",
+      label: "הובלת הרכבים",
+      keywords: /להק|מקהל|הרכב|נוער|הדרכ|ניהול מוזיקלי/,
+      respond: (locale) => serviceReply(locale, "band-leader"),
+    },
+    {
+      id: "session-vocalist",
+      label: "זמרת הקלטות",
+      keywords: /הקלט|אולפן|ליווי קולי|זמרת הקלטות/,
+      respond: (locale) => serviceReply(locale, "session-vocalist"),
+    },
+    {
+      id: "kids-section",
+      label: "עולם הילדים",
+      keywords: /ילד|עולם הילדים/,
+      respond: (locale) => serviceReply(locale, "kids-section"),
+    },
     {
       id: "corporate",
       label: "מופע לחברה",
       keywords: /חבר[הת]|ארגון|הייטק|גיבוש|עובדים|ועד/,
-      respond: () =>
-        `${content.he.services.items[0].title}\n${content.he.services.items[0].body}`,
+      respond: (locale) => serviceReply(locale, "corporate"),
     },
     {
-      id: "ensemble",
-      label: "הדרכת הרכב",
-      keywords: /להק|מקהל|הרכב|נוער|הדרכ/,
-      respond: () =>
-        `${content.he.services.items[1].title}\n${content.he.services.items[1].body}`,
-    },
-    {
-      id: "production",
-      label: "הפקה מוזיקלית",
-      keywords: /הפק|עיבוד|אולפן|הקלט/,
-      respond: () =>
-        `${content.he.services.items[2].title}\n${content.he.services.items[2].body}`,
-    },
-    {
-      id: "private",
+      id: "private-shows",
       label: "הופעה באירוע פרטי",
-      keywords: /חתונ|יום הולדת|מצו|אירוע פרטי|הופע/,
-      respond: () =>
-        `${content.he.services.items[3].title}\n${content.he.services.items[3].body}`,
+      keywords: /חתונ|יום הולדת|מצו|אירוע פרטי/,
+      respond: (locale) => serviceReply(locale, "private-shows"),
     },
     {
       id: "about",
@@ -48,12 +61,12 @@ const topics: Record<Locale, BotTopic[]> = {
     {
       id: "videos",
       label: "לשמוע אותה",
-      keywords: /סרטון|לשמוע|קליפ|יוטיוב|דוגמ|מוזיקה/,
+      keywords: /סרטון|לשמוע|קליפ|יוטיוב|דוגמ/,
       respond: () =>
-        `הנה כמה טעימות:\n${content.he.stages.videos
-          .slice(0, 3)
+        `הנה כמה טעימות:\n• ${content.he.stages.mainVideo.title} — ${content.he.stages.mainVideo.subtitle}\n${content.he.stages.videos
+          .slice(0, 2)
           .map((v) => `• ${v.title} — ${v.subtitle}`)
-          .join("\n")}\n\nכל הסרטונים נגישים בעמוד "במות וסרטונים" באתר.`,
+          .join("\n")}\n\nכל הסרטונים נגישים בעמוד "סרטונים" באתר.`,
     },
     {
       id: "price",
@@ -71,32 +84,40 @@ const topics: Record<Locale, BotTopic[]> = {
   ],
   en: [
     {
+      id: "my-music",
+      label: "My Music",
+      keywords: /song|music|produc|single|original/i,
+      respond: (locale) => serviceReply(locale, "my-music"),
+    },
+    {
+      id: "band-leader",
+      label: "Band Leader & Music Director",
+      keywords: /ensemble|choir|band coach|teen|youth|music director/i,
+      respond: (locale) => serviceReply(locale, "band-leader"),
+    },
+    {
+      id: "session-vocalist",
+      label: "Session Vocalist",
+      keywords: /session|vocalist|studio session|backing vocal/i,
+      respond: (locale) => serviceReply(locale, "session-vocalist"),
+    },
+    {
+      id: "kids-section",
+      label: "Kids' Section",
+      keywords: /kids|children|kids' section/i,
+      respond: (locale) => serviceReply(locale, "kids-section"),
+    },
+    {
       id: "corporate",
       label: "Corporate shows",
       keywords: /compan|corporate|tech team|team.?building|offsite/i,
-      respond: () =>
-        `${content.en.services.items[0].title}\n${content.en.services.items[0].body}`,
+      respond: (locale) => serviceReply(locale, "corporate"),
     },
     {
-      id: "ensemble",
-      label: "Ensemble coaching",
-      keywords: /ensemble|choir|band coach|teen|youth/i,
-      respond: () =>
-        `${content.en.services.items[1].title}\n${content.en.services.items[1].body}`,
-    },
-    {
-      id: "production",
-      label: "Music production",
-      keywords: /produc|arrange|studio|record/i,
-      respond: () =>
-        `${content.en.services.items[2].title}\n${content.en.services.items[2].body}`,
-    },
-    {
-      id: "private",
-      label: "Private events",
+      id: "private-shows",
+      label: "Private shows",
       keywords: /wedding|birthday|private event|bar mitzvah|ceremony/i,
-      respond: () =>
-        `${content.en.services.items[3].title}\n${content.en.services.items[3].body}`,
+      respond: (locale) => serviceReply(locale, "private-shows"),
     },
     {
       id: "about",
@@ -109,10 +130,10 @@ const topics: Record<Locale, BotTopic[]> = {
       label: "Hear her sing",
       keywords: /video|listen|song|youtube|clip|music/i,
       respond: () =>
-        `Here's a taste:\n${content.en.stages.videos
-          .slice(0, 3)
+        `Here's a taste:\n• ${content.en.stages.mainVideo.title} — ${content.en.stages.mainVideo.subtitle}\n${content.en.stages.videos
+          .slice(0, 2)
           .map((v) => `• ${v.title} — ${v.subtitle}`)
-          .join("\n")}\n\nAll videos are on the "Stages & Videos" section of the site.`,
+          .join("\n")}\n\nAll videos are on the "Videos" section of the site.`,
     },
     {
       id: "price",
@@ -146,8 +167,8 @@ export function matchTopic(locale: Locale, text: string): BotTopic | null {
 // to a real, verified contact channel instead.
 export function fallbackMessage(locale: Locale): string {
   return locale === "he"
-    ? "אין לי מידע מאומת על זה כרגע. אני יכולה לעזור עם מופעים, הדרכת הרכבים, הפקה מוזיקלית, אירועים פרטיים, הביוגרפיה של שרון או יצירת קשר — ולכל שאלה אחרת, הכי טוב לכתוב לשרון ישירות."
-    : "I don't have verified information about that right now. I can help with corporate shows, ensemble coaching, music production, private events, Sharon's background, or getting in touch — for anything else, it's best to message Sharon directly.";
+    ? "אין לי מידע מאומת על זה כרגע. אני יכולה לעזור עם המוזיקה שלי, הובלת הרכבים, זמרת הקלטות, עולם הילדים, מופעים לארגונים, הופעות פרטיות, הביוגרפיה של שרון או יצירת קשר — ולכל שאלה אחרת, הכי טוב לכתוב לשרון ישירות."
+    : "I don't have verified information about that right now. I can help with my music, band leading, session vocals, the kids' section, corporate shows, private shows, Sharon's background, or getting in touch — for anything else, it's best to message Sharon directly.";
 }
 
 export function introMessage(locale: Locale): string {

@@ -5,6 +5,9 @@
   --color-ink-deep-2: #1c0e2a;
   --color-pink: #ff2d8a;
   --color-violet: #8b2fd1;
+  --color-cyan: #3fd8e0;
+  --color-gold: #f0c05a;
+  --color-gold-soft: #f6d98b;
   --color-paper: #f3ecfb;
   --color-mute: #c9b9de;
   --color-line: rgba(255, 255, 255, 0.14);
@@ -15,9 +18,13 @@
   --color-ink-deep-2: var(--color-ink-deep-2);
   --color-pink: var(--color-pink);
   --color-violet: var(--color-violet);
+  --color-cyan: var(--color-cyan);
+  --color-gold: var(--color-gold);
+  --color-gold-soft: var(--color-gold-soft);
   --color-paper: var(--color-paper);
   --color-mute: var(--color-mute);
   --font-display: var(--font-rubik);
+  --font-signature: var(--font-signature);
 }
 
 html {
@@ -74,11 +81,4 @@ body {
   .animate-pulse-glow {
     animation: none;
   }
-}
-
-.name-gradient {
-  background: linear-gradient(90deg, #ffffff 40%, #ffd6ec 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }

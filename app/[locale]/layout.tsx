@@ -20,23 +20,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = toLocale((await params).locale);
   const c = content[locale];
-  const canonicalPath = locale === "he" ? "/" : "/en";
+  const canonicalPath = locale === "en" ? "/" : "/he";
 
   return {
     metadataBase: new URL("https://sharonkmusic.com"),
     title: locale === "he" ? "Sharon K | שרון קניאל" : "Sharon K | Sharon Kaniel",
-    description: c.hero.lead,
+    description: c.seo.description,
     alternates: {
       canonical: canonicalPath,
       languages: {
-        he: "/",
-        en: "/en",
+        en: "/",
+        he: "/he",
       },
     },
     openGraph: {
       title: locale === "he" ? "Sharon K | שרון קניאל" : "Sharon K | Sharon Kaniel",
-      description: c.hero.lead,
-      images: ["/img/liveband.jpg"],
+      description: c.seo.description,
+      images: ["/img/portrait.jpg"],
       locale: locale === "he" ? "he_IL" : "en_US",
     },
   };

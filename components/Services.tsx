@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/content";
 import { content } from "@/lib/content";
 import QuoteForm from "./QuoteForm";
+import { serviceIcons } from "./ServiceIcons";
 
 export default function Services({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -17,22 +18,22 @@ export default function Services({ locale }: { locale: Locale }) {
           {c.services.intro}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 rounded-2xl overflow-hidden">
           {c.services.items.map((item) => {
+            const Icon = serviceIcons[item.icon];
             return (
               <article
-                key={item.title}
-                className={`bg-[color:var(--color-ink-deep-2)] p-7 sm:p-8 flex flex-col gap-3 ${
-                  item.featured ? "sm:col-span-2" : ""
-                }`}
+                key={item.id}
+                id={`service-${item.id}`}
+                className="scroll-mt-24 bg-[color:var(--color-ink-deep-2)] p-7 sm:p-8 flex flex-col gap-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
-                    className="inline-flex items-center justify-center w-12 h-12 rounded-full text-2xl shrink-0"
-                    style={{ background: "linear-gradient(135deg,rgba(139,47,209,.25),rgba(255,45,138,.25))" }}
+                    className="inline-flex items-center justify-center w-12 h-12 rounded-full shrink-0"
+                    style={{ background: "linear-gradient(135deg,rgba(240,192,90,.2),rgba(255,45,138,.2))" }}
                     aria-hidden="true"
                   >
-                    {item.icon}
+                    <Icon size={22} className="text-[color:var(--color-gold)]" />
                   </span>
                   {item.featured && (
                     <span className="text-[11px] font-bold text-[#ff8fc0] bg-[color:var(--color-pink)]/15 border border-[color:var(--color-pink)]/35 rounded-full px-3 py-1">

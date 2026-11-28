@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const locales = ["he", "en"] as const;
-const defaultLocale = "he";
+const defaultLocale = "en";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -14,10 +14,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Canonicalize an explicit /he visit back to the un-prefixed default URL.
-  if (pathname === "/he" || pathname.startsWith("/he/")) {
+  // Canonicalize an explicit /en visit back to the un-prefixed default URL.
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
     const url = request.nextUrl.clone();
-    url.pathname = pathname.replace(/^\/he/, "") || "/";
+    url.pathname = pathname.replace(/^\/en/, "") || "/";
     return NextResponse.redirect(url);
   }
 
@@ -29,7 +29,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Default locale (Hebrew) is served un-prefixed; rewrite internally only.
+  // Default locale (English) is served un-prefixed; rewrite internally only.
   const url = request.nextUrl.clone();
   url.pathname = `/${defaultLocale}${pathname}`;
   return NextResponse.rewrite(url);

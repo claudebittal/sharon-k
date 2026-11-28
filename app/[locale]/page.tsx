@@ -24,8 +24,8 @@ export default async function HomePage({
       <Header locale={locale} />
       <main className="flex-1">
         <Hero locale={locale} />
-        <Stages locale={locale} />
         <Services locale={locale} />
+        <Stages locale={locale} />
         <About locale={locale} />
         <Contact locale={locale} />
       </main>

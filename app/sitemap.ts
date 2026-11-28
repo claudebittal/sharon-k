@@ -8,14 +8,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
-      alternates: { languages: { he: base, en: `${base}/en` } },
+      alternates: { languages: { en: base, he: `${base}/he` } },
     },
     {
-      url: `${base}/en`,
+      url: `${base}/he`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
-      alternates: { languages: { he: base, en: `${base}/en` } },
+      alternates: { languages: { en: base, he: `${base}/he` } },
     },
   ];
 }
