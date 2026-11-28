@@ -1,14 +1,15 @@
 import Image from "next/image";
-import { Yellowtail } from "next/font/google";
+import { Grand_Hotel } from "next/font/google";
 import type { Locale } from "@/lib/content";
 import { content } from "@/lib/content";
 import { serviceIcons } from "./ServiceIcons";
 
 // Temporary signature typeface, pending Sharon's original signature file.
 // Other alternatives to compare against: Alex_Brush, Mrs_Saint_Delafield,
-// Give_You_Glory, Allura, Pinyon_Script (same next/font/google import
-// pattern — swap the name below and in the className/style references).
-const signature = Yellowtail({ weight: "400", subsets: ["latin"] });
+// Give_You_Glory, Allura, Pinyon_Script, Yellowtail, Bonheur_Royale,
+// WindSong, Mea_Culpa (same next/font/google import pattern — swap the
+// name below and in the className/style references).
+const signature = Grand_Hotel({ weight: "400", subsets: ["latin"] });
 
 export default function Hero({ locale }: { locale: Locale }) {
   const c = content[locale];
