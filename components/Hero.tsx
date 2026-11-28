@@ -1,14 +1,14 @@
 import Image from "next/image";
-import { Alex_Brush } from "next/font/google";
+import { Yellowtail } from "next/font/google";
 import type { Locale } from "@/lib/content";
 import { content } from "@/lib/content";
 import { serviceIcons } from "./ServiceIcons";
 
 // Temporary signature typeface, pending Sharon's original signature file.
-// Two close alternatives, for her to compare against: Mrs_Saint_Delafield,
-// Give_You_Glory (same next/font/google import pattern — swap the name
-// below and in the className/style references to try one).
-const signature = Alex_Brush({ weight: "400", subsets: ["latin"] });
+// Other alternatives to compare against: Alex_Brush, Mrs_Saint_Delafield,
+// Give_You_Glory, Allura, Pinyon_Script (same next/font/google import
+// pattern — swap the name below and in the className/style references).
+const signature = Yellowtail({ weight: "400", subsets: ["latin"] });
 
 export default function Hero({ locale }: { locale: Locale }) {
   const c = content[locale];
